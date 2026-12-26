@@ -108,22 +108,61 @@ include "koneksi.php";
       <section id="article" class="text-center p-5">
         <div class="container">
           <h1 class="fw-bold display-4 pb-3">Article</h1>
+          <?php
+          //tag yang dipilih pengunjung, kosong berarti semua artikel ditampilkan
+          $tag_pilihan = isset($_GET['tag']) ? $_GET['tag'] : '';
+
+          $stmt = $conn->prepare("SELECT * FROM article
+                                  WHERE ? = '' OR FIND_IN_SET(?, REPLACE(tag, ', ', ','))
+                                  ORDER BY tanggal DESC");
+          $stmt->bind_param("ss", $tag_pilihan, $tag_pilihan);
+          $stmt->execute();
+          $hasil = $stmt->get_result();
+
+          //warna badge untuk tiap mood
+          $warna = array("positif" => "success", "netral" => "secondary", "negatif" => "danger");
+
+          if ($tag_pilihan != '') {
+          ?>
+            <p>
+              Menampilkan tag: <span class="badge text-bg-danger"><?= htmlspecialchars($tag_pilihan) ?></span>
+              <a href="index.php#article" class="btn btn-sm btn-outline-secondary">Tampilkan semua</a>
+            </p>
+          <?php
+          }
+          ?>
           <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
             <?php
-            $sql = "SELECT * FROM article ORDER BY tanggal DESC";
-            $hasil = $conn->query($sql);
-
             while ($row = $hasil->fetch_assoc()) {
             ?>
               <!-- col begin -->
               <div class="col">
                 <div class="card h-100">
-                  <img src="img/<?= htmlspecialchars($row['gambar']) ?>" class="card-img-top" alt="..." />
+                  <?php if ($row['gambar'] != '') { ?>
+                    <img src="img/<?= htmlspecialchars($row['gambar']) ?>" class="card-img-top" alt="<?= htmlspecialchars($row['judul']) ?>" />
+                  <?php } ?>
                   <div class="card-body">
                     <h5 class="card-title"><?= htmlspecialchars($row['judul']) ?></h5>
                     <p class="card-text">
                       <?= htmlspecialchars($row['isi']) ?>
                     </p>
+                    <?php
+                    //tag dan mood hanya tampil jika artikel sudah dianalisis AI atau diisi manual
+                    if ($row['tag'] != '') {
+                      foreach (explode(",", $row['tag']) as $tag) {
+                        $tag = trim($tag);
+                    ?>
+                        <a href="index.php?tag=<?= urlencode($tag) ?>#article" class="badge text-bg-primary text-decoration-none"><?= htmlspecialchars($tag) ?></a>
+                    <?php
+                      }
+                    }
+                    if (isset($warna[$row['mood']])) {
+                    ?>
+                      <p class="mt-2 mb-0">
+                        <span class="badge text-bg-<?= $warna[$row['mood']] ?>"><?= $row['mood'] ?></span>
+                        <small><?= htmlspecialchars($row['suasana']) ?></small>
+                      </p>
+                    <?php } ?>
                   </div>
                   <div class="card-footer">
                     <small class="text-body-secondary">
