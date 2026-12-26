@@ -198,11 +198,10 @@ if (isset($_POST['simpan'])) {
                                 judul =?,
                                 isi =?,
                                 gambar = ?,
-                                tanggal = ?,
                                 username = ?
                                 WHERE id = ?");
 
-        $stmt->bind_param("sssssi", $judul, $isi, $gambar, $tanggal, $username, $id);
+        $stmt->bind_param("ssssi", $judul, $isi, $gambar, $username, $id);
         $simpan = $stmt->execute();
 
         //ambil tag dan mood dari form edit
