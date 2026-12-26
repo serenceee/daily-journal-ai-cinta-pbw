@@ -118,16 +118,16 @@ include "koneksi.php";
               <!-- col begin -->
               <div class="col">
                 <div class="card h-100">
-                  <img src="img/<?= $row['gambar'] ?>" class="card-img-top" alt="..." />
+                  <img src="img/<?= htmlspecialchars($row['gambar']) ?>" class="card-img-top" alt="..." />
                   <div class="card-body">
-                    <h5 class="card-title"><?= $row['judul'] ?></h5>
+                    <h5 class="card-title"><?= htmlspecialchars($row['judul']) ?></h5>
                     <p class="card-text">
-                      <?= $row['isi'] ?>
+                      <?= htmlspecialchars($row['isi']) ?>
                     </p>
                   </div>
                   <div class="card-footer">
                     <small class="text-body-secondary">
-                      <?= $row['tanggal'] ?>
+                      <?= htmlspecialchars($row['tanggal']) ?>
                     </small>
                   </div>
                 </div>
