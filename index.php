@@ -425,57 +425,45 @@ include "koneksi.php";
     <!-- profile begin -->
     <section id="profile" class="py-5 bg-primary-subtle">
       <div class="container">
-        <h2 class="text-center fw-bold display-4 pb-4">Profile</h2>
+        <h2 class="text-center fw-bold display-4 pb-4">Profil Tim</h2>
 
-        <div class="row justify-content-center align-items-center g-4">
-          <!-- Foto di sebelah kiri -->
-          <div class="col-12 col-md-4 text-center">
-            <img
-              src="img/fotoprofil.jpg"
-              alt="Foto Profil"
-              class="rounded-circle img-thumbnail border border-3 border-primary shadow-sm"
-              style="width: 190px; height: 190px; object-fit: cover"
-            />
+        <?php
+        //data anggota tim. Jika foto dikosongkan, yang tampil adalah ikon orang
+        $anggota = array(
+            array('nama' => 'Saskia Nur Anisa', 'nim' => 'A11.2025.16225', 'tugas' => 'Login dan keamanan', 'foto' => 'fotoprofil.jpg'),
+            array('nama' => 'Caroline Aurellia', 'nim' => 'A11.2025.16261', 'tugas' => 'jQuery dan backend AI', 'foto' => 'fotoalin.jpeg'),
+            array('nama' => 'Dhinie Lathifatu Wachidia', 'nim' => 'A11.2025.16210', 'tugas' => 'Galeri dan pengujian', 'foto' => 'fotodhinie.jpeg'),
+            array('nama' => 'Dewangga Putra Kalenaya', 'nim' => 'A11.2025.16607', 'tugas' => 'Fitur Analisis AI', 'foto' => 'fotodewa.jpeg')
+        );
+        ?>
 
-            <h4 class="fw-bold mt-3">Saskia Nur Anisa</h4>
-            <p class="text-primary">Informatics Student</p>
-          </div>
-
-          <!-- Card dan Table data diri -->
-          <div class="col-12 col-md-7">
-            <div class="card border-0 shadow rounded-4 overflow-hidden">
-              <div class="card-header bg-primary text-white text-center py-3">
-                <h5 class="fw-bold mb-0">Personal Data</h5>
-                <small>My identity and information</small>
-              </div>
-
-              <div class="card-body p-3">
-                <div class="table-responsive">
-                  <table
-                    class="table table-striped text-center align-middle mb-0"
-                  >
-                    <tbody>
-                      <tr>
-                        <th>Nama</th>
-                        <td>Saskia Nur Anisa</td>
-                      </tr>
-                      <tr>
-                        <th>NIM</th>
-                        <td>A11.2025.16225</td>
-                      </tr>
-                      <tr>
-                        <th>Program Studi</th>
-                        <td>Teknik Informatika</td>
-                      </tr>
-                    </tbody>
-                  </table>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 justify-content-center">
+          <?php foreach ($anggota as $a) { ?>
+            <div class="col">
+              <div class="card h-100 border-0 shadow rounded-4 text-center p-3">
+                <div class="card-body">
+                  <?php if ($a['foto'] != '') { ?>
+                    <img
+                      src="img/<?= $a['foto'] ?>"
+                      alt="Foto <?= $a['nama'] ?>"
+                      class="rounded-circle border border-3 border-primary"
+                      style="width: 130px; height: 130px; object-fit: cover"
+                    />
+                  <?php } else { ?>
+                    <i class="bi bi-person-circle text-primary" style="font-size: 130px; line-height: 1"></i>
+                  <?php } ?>
+                  <h5 class="fw-bold mt-3 mb-1"><?= $a['nama'] ?></h5>
+                  <p class="text-secondary mb-1"><?= $a['nim'] ?></p>
+                  <p class="text-secondary mb-2">Teknik Informatika</p>
+                  <span class="badge text-bg-primary"><?= $a['tugas'] ?></span>
                 </div>
               </div>
             </div>
-          </div>
+          <?php } ?>
         </div>
       </div>
     </section>
+    
     <!-- profile end -->
 
     <!-- footer begin -->
