@@ -61,11 +61,11 @@
                                                     <div class="mb-3">
                                                         <label for="judul" class="form-label">Judul</label>
                                                         <input type="hidden" name="id" value="<?= $row["id"] ?>">
-                                                        <input type="text" class="form-control" name="judul" placeholder="Tuliskan Judul Artikel" value="<?= $row["judul"] ?>" required>
+                                                        <input type="text" class="form-control" name="judul" placeholder="Tuliskan Judul Artikel" value="<?= htmlspecialchars($row["judul"]) ?>" required>
                                                     </div>
                                                     <div class="mb-3">
                                                         <label for="isi">Isi</label>
-                                                        <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi" required><?= $row["isi"] ?></textarea>
+                                                        <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi" required><?= htmlspecialchars($row["isi"]) ?></textarea>
                                                     </div>
                                                     <div class="mb-3">
                                                         <label for="gambar" class="form-label">Ganti Gambar</label>
@@ -104,7 +104,7 @@
                                             <form method="post" action="" enctype="multipart/form-data">
                                                 <div class="modal-body">
                                                     <div class="mb-3">
-                                                        <label for="formGroupExampleInput" class="form-label">Yakin akan menghapus artikel "<strong><?= $row["judul"] ?></strong>"?</label>
+                                                        <label for="formGroupExampleInput" class="form-label">Yakin akan menghapus artikel "<strong><?= htmlspecialchars($row["judul"]) ?></strong>"?</label>
                                                         <input type="hidden" name="id" value="<?= $row["id"] ?>">
                                                         <input type="hidden" name="gambar" value="<?= $row["gambar"] ?>">
                                                     </div>
