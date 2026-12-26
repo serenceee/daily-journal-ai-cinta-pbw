@@ -9,13 +9,22 @@
 
     $keyword = $_POST['keyword'];
 
+    //tag yang diklik, kosong berarti semua artikel ditampilkan
+    $filter_tag = '';
+    if (isset($_POST['tag'])) {
+        $filter_tag = $_POST['tag'];
+    }
+
     $sql = "SELECT * FROM article 
-            WHERE judul LIKE ? OR isi LIKE ? OR tanggal LIKE ? OR username LIKE ?
+            WHERE (judul LIKE ? OR isi LIKE ? OR tanggal LIKE ? OR username LIKE ?)
+            AND (? = '' OR FIND_IN_SET(?, REPLACE(tag, ', ', ',')))
             ORDER BY tanggal DESC";
 
+    //FIND_IN_SET mencari satu tag yang sama persis di dalam teks yang dipisah koma,
+    //jadi tag "kuliah" tidak ikut menampilkan tag "kuliah online"
     $stmt = $conn->prepare($sql);
     $search = "%" . $keyword . "%";
-    $stmt->bind_param("ssss", $search, $search, $search, $search);
+    $stmt->bind_param("ssssss", $search, $search, $search, $search, $filter_tag, $filter_tag);
     $stmt->execute();
 
     $hasil = $stmt->get_result();
@@ -42,7 +51,7 @@
                                     if ($row["tag"] != '') {
                                         //tag disimpan dipisah koma, dipecah supaya jadi satu badge per tag
                                         foreach (explode(",", $row["tag"]) as $tag) {
-                                            echo '<span class="badge text-bg-secondary me-1">' . htmlspecialchars($tag) . '</span>';
+                                            echo '<button type="button" title="Filter tag ini" class="badge text-bg-secondary border-0 me-1 btn-tag">' . htmlspecialchars(trim($tag)) . '</button>';
                                         }
                                     }
                                     if ($row["mood"] != '') {

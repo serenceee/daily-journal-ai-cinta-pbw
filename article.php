@@ -19,6 +19,12 @@
     <!-- tempat menampilkan pesan dari analisis_ai.php -->
     <div id="pesanAI" class="alert alert-info d-none"></div>
 
+    <!-- muncul saat artikel sedang difilter berdasarkan tag -->
+    <div id="infoFilter" class="mb-2 d-none">
+        Menampilkan tag: <span id="namaTag" class="badge text-bg-danger"></span>
+        <button type="button" id="hapusFilter" class="btn btn-sm btn-outline-secondary">Hapus filter</button>
+    </div>
+
     <div class="row">
         <div class="table-responsive">
             <table class="table table-hover">
@@ -71,12 +77,16 @@
 </div>
 
 <script>
+    // tag yang sedang difilter, kosong berarti tidak ada filter
+    let tagAktif = '';
+
     function loadData(keyword = '') {
         $.ajax({
             url: "article_search.php",
             type: "POST",
             data: {
-                keyword: keyword
+                keyword: keyword,
+                tag: tagAktif
             },
             success: function(data) {
                 $("#result").html(data);
@@ -94,6 +104,21 @@
         if(keyword.length >= 3 || keyword.length === 0){
             loadData(keyword);
         }
+    });
+
+    // event klik tag: tampilkan hanya artikel dengan tag tersebut
+    $("#result").on("click", ".btn-tag", function() {
+        tagAktif = $(this).text();
+        $("#namaTag").text(tagAktif);
+        $("#infoFilter").removeClass("d-none");
+        loadData($("#search").val());
+    });
+
+    // event tombol Hapus filter: tampilkan semua artikel lagi
+    $("#hapusFilter").on("click", function() {
+        tagAktif = '';
+        $("#infoFilter").addClass("d-none");
+        loadData($("#search").val());
     });
 
     // event tombol Analisis AI
