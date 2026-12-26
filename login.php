@@ -1,12 +1,47 @@
 <?php
 //memulai session atau melanjutkan session yang sudah ada
-session_start(); 
+session_start();
 
 //menyertakan code dari file koneksi
 include "koneksi.php";
+
 //check jika sudah ada user yang login arahkan ke halaman admin
-if (isset($_SESSION['username'])) { 
-	header("location:admin.php"); 
+if (isset($_SESSION['username'])) {
+    header("location:admin.php");
+    exit; //hentikan script supaya kode di bawahnya tidak ikut jalan
+}
+
+//variable untuk menampung pesan error
+$pesan = "";
+
+//check apakah ada request dengan method POST yang dilakukan
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    //ambil nilai input
+    $userInput = $_POST['user'];
+    $passInput = $_POST['pass'];
+
+    if ($userInput == "" || $passInput == "") {
+        //validasi dari sisi server
+        $pesan = "Username dan password tidak boleh kosong!";
+    } else {
+        //cari user berdasarkan username saja
+        $stmt = $conn->prepare("SELECT * FROM user WHERE username=?");
+        $stmt->bind_param("s", $userInput);
+        $stmt->execute();
+        $hasil = $stmt->get_result();
+        $row = $hasil->fetch_assoc();
+
+        //cocokkan password dari form dengan hash yang ada di database
+        if (!empty($row) && password_verify($passInput, $row['password'])) {
+            session_regenerate_id(true); //ganti session id setelah login supaya lebih aman
+            $_SESSION['username'] = $row['username'];
+            header("location:admin.php");
+            exit;
+        } else {
+            $pesan = "Username atau password salah!";
+        }
+    }
 }
 ?>
 <!doctype html>
@@ -39,6 +74,9 @@ if (isset($_SESSION['username'])) {
                         <p>Anisa's Daily Journal</p>
                         <hr />
                     </div>
+                    <?php if ($pesan != "") { ?>
+                        <div class="alert alert-danger"><?= $pesan ?></div>
+                    <?php } ?>
                     <form action="" method="post" id="loginForm">
                         <input
                         type="text"
@@ -66,60 +104,6 @@ if (isset($_SESSION['username'])) {
     </div>
 </div>
 
-    <?php
-
-    //check apakah ada request dengan method POST yang dilakukan
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-        // ambil nilai input 
-        $userInput = $_POST['user'];
-        $passInput = $_POST['pass'];
-
-        // Cek username kosong
-        if ($userInput == "") {
-            echo "Username tidak boleh kosong!";
-            exit; // hentikan proses
-        }
-
-            // Cek password kosong
-        if ($passInput == "") {
-            echo "Password tidak boleh kosong!";
-            exit; // hentikan proses
-        }
-
-        //jika lolos semua validasi 
-		$username = $userInput; 
-        $password = md5($passInput); //menggunakan fungsi enkripsi md5 supaya sama dengan password  yang tersimpan di database
-
-        //prepared statement
-        $stmt = $conn->prepare("SELECT * 
-                                FROM user 
-                                WHERE username=? AND password=?");
-
-        //parameter binding 
-        $stmt->bind_param("ss", $username, $password);//username string dan password string
-        
-        //database executes the statement
-        $stmt->execute();
-        
-        //menampung hasil eksekusi
-        $hasil = $stmt->get_result();
-        
-        //mengambil baris dari hasil sebagai array asosiatif
-        $row = $hasil->fetch_array(MYSQLI_ASSOC);
-
-        //jika lolos semua validasi 
-        //check apakah ada baris hasil data user yang cocok
-        if (!empty($row)) { 
-            //jika data ada (berhasil), alihkan ke halaman admin
-            $_SESSION['username'] = $username; //simpan variable username dalam session
-            header("location:admin.php");
-        } else {
-            //jika data tidak ada (gagal), tetap di halaman login
-            header("location:login.php");
-        }
-    }
-    ?>
 
     <script>
         document.getElementById("loginForm").addEventListener("submit", function(event) {
