@@ -30,6 +30,7 @@ if (!isset($_SESSION['username'])) {
       integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
       crossorigin="anonymous"
     />
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   </head>
   <body class="min-vh-100 d-flex flex-column"> 
 	<!-- nav begin -->
