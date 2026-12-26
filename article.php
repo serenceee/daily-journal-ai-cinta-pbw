@@ -16,6 +16,9 @@
         </div>
     </div>
     
+    <!-- tempat menampilkan pesan dari analisis_ai.php -->
+    <div id="pesanAI" class="alert alert-info d-none"></div>
+
     <div class="row">
         <div class="table-responsive">
             <table class="table table-hover">
@@ -93,6 +96,31 @@
         }
     });
 
+    // event tombol Analisis AI
+    // dipasang di #result karena tombolnya baru muncul setelah loadData selesai
+    $("#result").on("click", ".btn-analisis", function() {
+        let tombol = $(this);
+
+        // tombol dimatikan supaya tidak diklik berkali-kali
+        tombol.prop("disabled", true).text("Menganalisis...");
+
+        $.ajax({
+            url: "analisis_ai.php",
+            type: "POST",
+            data: {
+                id: tombol.data("id")
+            },
+            success: function(data) {
+                $("#pesanAI").html(data).removeClass("d-none");
+                loadData($("#search").val());
+            },
+            error: function() {
+                $("#pesanAI").html("Server tidak merespons, coba lagi").removeClass("d-none");
+                tombol.prop("disabled", false).text("Analisis AI");
+            }
+        });
+    });
+
 </script>
 
 <?php
@@ -151,6 +179,32 @@ if (isset($_POST['simpan'])) {
 
         $stmt->bind_param("sssssi", $judul, $isi, $gambar, $tanggal, $username, $id);
         $simpan = $stmt->execute();
+
+        //ambil tag dan mood dari form edit
+        $tag = trim($_POST['tag']);
+        $mood = $_POST['mood'];
+        $suasana = trim($_POST['suasana']);
+        if (!in_array($mood, array("positif", "netral", "negatif"))) {
+            $mood = '';
+        }
+
+        //bandingkan dengan data di database, simpan hanya jika diubah
+        $stmt = $conn->prepare("SELECT tag, mood, suasana FROM article WHERE id = ?");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $lama = $stmt->get_result()->fetch_assoc();
+
+        if ($tag != $lama['tag'] || $mood != $lama['mood'] || $suasana != $lama['suasana']) {
+            //jika semua dikosongkan, status kembali "belum" sehingga bisa dianalisis AI lagi
+            $status_ai = "manual";
+            if ($tag == '' && $mood == '' && $suasana == '') {
+                $status_ai = "belum";
+            }
+
+            $stmt = $conn->prepare("UPDATE article SET tag = ?, mood = ?, suasana = ?, status_ai = ? WHERE id = ?");
+            $stmt->bind_param("ssssi", $tag, $mood, $suasana, $status_ai, $id);
+            $simpan = $stmt->execute();
+        }
     } else {
 		    //jika tidak ada id, lakukan insert data baru
         $stmt = $conn->prepare("INSERT INTO article (judul,isi,gambar,tanggal,username)
