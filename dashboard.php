@@ -6,7 +6,6 @@ $hasil1 = $conn->query($sql1);
 //menghitung jumlah baris data article
 $jumlah_article = $hasil1->num_rows; 
 
-print_r($jumlah_article);
 ?>
 
 <div class="row row-cols-1 row-cols-md-4 g-4 justify-content-center pt-4">
