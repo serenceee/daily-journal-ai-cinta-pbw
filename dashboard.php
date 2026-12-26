@@ -1,4 +1,8 @@
 <?php
+//halaman ini hanya boleh dibuka lewat admin.php oleh user yang sudah login
+if (!isset($_SESSION['username'])) {
+    exit;
+}
 //query untuk mengambil data article
 $sql1 = "SELECT * FROM article ORDER BY tanggal DESC";
 $hasil1 = $conn->query($sql1);
