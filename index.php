@@ -147,21 +147,20 @@ include "koneksi.php";
         <h1 class="fw-bold display-4 pb-3">Gallery</h1>
         <div id="carouselExample" class="carousel slide">
           <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img src="img/bunny1.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
-            <div class="carousel-item">
-              <img src="img/bunny2.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
-            <div class="carousel-item">
-              <img src="img/bunny3.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
-            <div class="carousel-item">
-              <img src="img/bunny4.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
-            <div class="carousel-item">
-              <img src="img/bunny3.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
+            <?php
+            $sql2 = "SELECT * FROM gallery ORDER BY tanggal DESC";
+            $hasil2 = $conn->query($sql2);
+            $active = "active"; //hanya gambar pertama yang diberi class active
+
+            while ($foto = $hasil2->fetch_assoc()) {
+            ?>
+              <div class="carousel-item <?= $active ?>">
+                <img src="img/<?= htmlspecialchars($foto['gambar']) ?>" class="d-block w-100" alt="<?= htmlspecialchars($foto['judul']) ?>" />
+              </div>
+            <?php
+              $active = "";
+            }
+            ?>
           </div>
           <button
             class="carousel-control-prev"
