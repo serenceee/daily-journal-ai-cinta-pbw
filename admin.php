@@ -108,7 +108,7 @@ if (!isset($_SESSION['username'])) {
           ><i class="bi bi-tiktok h2 p-2 text-dark footer-icon"></i
         ></a>
       </div>
-      <div>Saskia Nur Anisa &copy; 2026</div>
+      <div>Kelompok Cinta PBW &copy; 2026</div>
     </footer>
     <!-- footer end -->
     <script

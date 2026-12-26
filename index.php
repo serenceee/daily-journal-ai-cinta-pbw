@@ -7,7 +7,7 @@ include "koneksi.php";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Anisa's Daily Journal</title>
+    <title>My Daily Journal</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
@@ -92,9 +92,9 @@ include "koneksi.php";
         <div class="d-sm-flex flex-sm-row-reverse align-items-center">
           <img src="img/banner.jpg" class="img-fluid" width="300" />
           <div>
-            <h1 class="fw-bold display-4">This is Anisa's UTS</h1>
+            <h1 class="fw-bold display-4">Our Daily Journal</h1>
             <h4 class="lead display-6">
-              Anisa cinta pemrograman berbasis web banyak banyak<3
+              Kami cinta pemrograman berbasis web banyak banyak<3
             </h4>
             <span id="tanggal"></span>
             <span id="jam"></span>
@@ -475,7 +475,7 @@ include "koneksi.php";
           ><i class="bi bi-tiktok h2 p-2 text-dark footer-icon"></i
         ></a>
       </div>
-      <div>Saskia Nur Anisa &copy; 2026</div>
+      <div>Kelompok Cinta PBW &copy; 2026</div>
     </footer>
     <!-- footer end -->
 
