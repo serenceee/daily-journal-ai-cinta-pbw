@@ -28,7 +28,7 @@
     $stmt->execute();
 
     $hasil = $stmt->get_result();
-
+    $keyword = htmlspecialchars($keyword);
                         $no = 1;
                         while ($row = $hasil->fetch_assoc()) {
                             $judul = str_ireplace($keyword, '<span class="bg-danger-subtle">' . $keyword . '</span>', htmlspecialchars($row["judul"]));
