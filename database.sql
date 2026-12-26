@@ -84,9 +84,9 @@ CREATE TABLE `gallery` (
 
 INSERT INTO `gallery` (`id`, `judul`, `gambar`, `tanggal`, `username`) VALUES
 (1, 'Dewangga', 'galeri4.jpg', '2026-12-26 18:30:00', 'admin'),
-(2, 'Saskia dan Caroline', 'galeri3.jpg', '2026-12-26 18:31:00', 'admin'),
+(2, 'Caroline', 'galeri3.jpg', '2026-12-26 18:31:00', 'admin'),
 (3, 'Dhinie', 'galeri2.jpg', '2026-12-26 18:32:00', 'admin'),
-(4, 'Kelompok Cinta PBW', 'galeri1.jpg', '2026-12-26 18:33:00', 'admin');
+(4, 'Saskia', 'galeri1.jpg', '2026-12-26 18:33:00', 'admin');
 
 -- --------------------------------------------------------
 
