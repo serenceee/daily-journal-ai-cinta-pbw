@@ -118,16 +118,16 @@ include "koneksi.php";
               <!-- col begin -->
               <div class="col">
                 <div class="card h-100">
-                  <img src="img/<?= $row['gambar'] ?>" class="card-img-top" alt="..." />
+                  <img src="img/<?= htmlspecialchars($row['gambar']) ?>" class="card-img-top" alt="..." />
                   <div class="card-body">
-                    <h5 class="card-title"><?= $row['judul'] ?></h5>
+                    <h5 class="card-title"><?= htmlspecialchars($row['judul']) ?></h5>
                     <p class="card-text">
-                      <?= $row['isi'] ?>
+                      <?= htmlspecialchars($row['isi']) ?>
                     </p>
                   </div>
                   <div class="card-footer">
                     <small class="text-body-secondary">
-                      <?= $row['tanggal'] ?>
+                      <?= htmlspecialchars($row['tanggal']) ?>
                     </small>
                   </div>
                 </div>
@@ -147,21 +147,20 @@ include "koneksi.php";
         <h1 class="fw-bold display-4 pb-3">Gallery</h1>
         <div id="carouselExample" class="carousel slide">
           <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img src="img/bunny1.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
-            <div class="carousel-item">
-              <img src="img/bunny2.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
-            <div class="carousel-item">
-              <img src="img/bunny3.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
-            <div class="carousel-item">
-              <img src="img/bunny4.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
-            <div class="carousel-item">
-              <img src="img/bunny3.jpeg" class="d-block w-100" alt="bunny" />
-            </div>
+            <?php
+            $sql2 = "SELECT * FROM gallery ORDER BY tanggal DESC";
+            $hasil2 = $conn->query($sql2);
+            $active = "active"; //hanya gambar pertama yang diberi class active
+
+            while ($foto = $hasil2->fetch_assoc()) {
+            ?>
+              <div class="carousel-item <?= $active ?>">
+                <img src="img/<?= htmlspecialchars($foto['gambar']) ?>" class="d-block w-100" alt="<?= htmlspecialchars($foto['judul']) ?>" />
+              </div>
+            <?php
+              $active = "";
+            }
+            ?>
           </div>
           <button
             class="carousel-control-prev"
