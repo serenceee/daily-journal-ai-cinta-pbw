@@ -1,3 +1,9 @@
+<?php
+//halaman ini hanya boleh dibuka lewat admin.php oleh user yang sudah login
+if (!isset($_SESSION['username'])) {
+    exit;
+}
+?>
 <div class="container">
     <!-- Button tambah data -->
     <button type="button" class="btn btn-secondary mb-2" data-bs-toggle="modal" data-bs-target="#modalTambah">

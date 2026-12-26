@@ -1,3 +1,9 @@
+<?php
+//halaman ini hanya boleh dibuka lewat admin.php oleh user yang sudah login
+if (!isset($_SESSION['username'])) {
+    exit;
+}
+?>
 <div class="container">
     <div class="row mb-2">
         <div class="col-md-6">
@@ -190,7 +196,10 @@ if (isset($_POST['simpan'])) {
             $gambar = $_POST['gambar_lama'];
         } else {
             //jika ganti gambar, hapus gambar lama
-            unlink("img/" . $_POST['gambar_lama']);
+            $gambar_lama = basename($_POST['gambar_lama']);
+            if ($gambar_lama != '' && file_exists("img/" . $gambar_lama)) {
+                unlink("img/" . $gambar_lama);
+            }
         }
 
         $stmt = $conn->prepare("UPDATE article 
@@ -256,9 +265,9 @@ if (isset($_POST['simpan'])) {
 //jika tombol hapus diklik
 if (isset($_POST['hapus'])) {
     $id = $_POST['id'];
-    $gambar = $_POST['gambar'];
+        $gambar = basename($_POST['gambar']); //hanya file di folder img yang bisa dihapus
 
-    if ($gambar != '') {
+    if ($gambar != '' && file_exists("img/" . $gambar)) {
         //hapus file gambar dari folder /img
         unlink("img/" . $gambar);
     }

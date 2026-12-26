@@ -1,4 +1,8 @@
 <?php
+//halaman ini hanya boleh dibuka lewat admin.php oleh user yang sudah login
+if (!isset($_SESSION['username'])) {
+    exit;
+}
 //Halaman kalender mood: tiap tanggal berisi artikel pada hari itu, diberi warna sesuai mood
 
 //bulan dan tahun diambil dari alamat, jika tidak ada pakai bulan sekarang
