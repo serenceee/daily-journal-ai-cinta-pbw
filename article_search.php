@@ -34,7 +34,26 @@
                                 <br>pada : <?= $tanggal ?>
                                 <br>oleh : <?= $username ?>
                             </td>
-                            <td><?= $isi ?></td>
+                            <td>
+                                <?= $isi ?>
+                                <!-- Hasil analisis AI atau isian manual -->
+                                <div class="mt-2">
+                                    <?php
+                                    if ($row["tag"] != '') {
+                                        //tag disimpan dipisah koma, dipecah supaya jadi satu badge per tag
+                                        foreach (explode(",", $row["tag"]) as $tag) {
+                                            echo '<span class="badge text-bg-secondary me-1">' . htmlspecialchars($tag) . '</span>';
+                                        }
+                                    }
+                                    if ($row["mood"] != '') {
+                                        echo '<br><small>Mood: ' . htmlspecialchars($row["mood"]) . ' | Suasana: ' . htmlspecialchars($row["suasana"] ?? '') . '</small>';
+                                    }
+                                    if ($row["status_ai"] == "gagal") {
+                                        echo '<small class="text-danger">Analisis AI gagal, coba lagi atau isi manual lewat edit</small>';
+                                    }
+                                    ?>
+                                </div>
+                            </td>
                             <td>
                                 <?php
                                     if ($row["gambar"] != '') {
@@ -46,6 +65,9 @@
                             </td>
                             <td>
                                 <a href="#" title="edit" class="badge rounded-pill text-bg-success" data-bs-toggle="modal" data-bs-target="#modalEdit<?= $row["id"] ?>"><i class="bi bi-pencil"></i></a>
+                                <?php if ($row["status_ai"] != "sukses" && $row["status_ai"] != "manual") { ?>
+                                    <button type="button" title="Analisis AI" class="badge rounded-pill text-bg-primary border-0 btn-analisis" data-id="<?= $row["id"] ?>"><i class="bi bi-stars"></i> Analisis AI</button>
+                                <?php } ?>
                                 <a href="#" title="delete" class="badge rounded-pill text-bg-danger" data-bs-toggle="modal" data-bs-target="#modalHapus<?= $row["id"] ?>"><i class="bi bi-x-circle"></i></a>
                                 
                                 <!-- Awal Modal Edit -->
@@ -66,6 +88,23 @@
                                                     <div class="mb-3">
                                                         <label for="isi">Isi</label>
                                                         <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi" required><?= htmlspecialchars($row["isi"]) ?></textarea>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Tag (pisahkan dengan koma)</label>
+                                                        <input type="text" class="form-control" name="tag" placeholder="contoh: kuliah,olahraga" value="<?= htmlspecialchars($row["tag"] ?? '') ?>">
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Mood</label>
+                                                        <select class="form-select" name="mood">
+                                                            <option value="">- belum diisi -</option>
+                                                            <?php foreach (array("positif", "netral", "negatif") as $mood) { ?>
+                                                                <option value="<?= $mood ?>" <?php if ($row["mood"] == $mood) echo "selected"; ?>><?= $mood ?></option>
+                                                            <?php } ?>
+                                                        </select>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Suasana</label>
+                                                        <input type="text" class="form-control" name="suasana" maxlength="50" placeholder="contoh: tenang" value="<?= htmlspecialchars($row["suasana"] ?? '') ?>">
                                                     </div>
                                                     <div class="mb-3">
                                                         <label for="gambar" class="form-label">Ganti Gambar</label>
