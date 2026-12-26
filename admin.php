@@ -8,6 +8,7 @@ include "koneksi.php";
 //check jika belum ada user yang login arahkan ke halaman login
 if (!isset($_SESSION['username'])) { 
 	header("location:login.php"); 
+  exit;//hentikan script supaya halaman admin tidak ikut jalan
 }
 
 ?>
@@ -78,7 +79,11 @@ if (!isset($_SESSION['username'])) {
             } else {
                 $page = "dashboard";
             }
-
+            //daftar halaman yang boleh dibuka
+            $halaman = array("dashboard", "article", "gallery");
+            if (!in_array($page, $halaman)) {
+                $page = "dashboard";
+            }
             echo '<h4 class="lead display-6 pb-2 border-bottom border-danger-subtle">' . $page . '</h4>';
             include($page . ".php");
             ?>

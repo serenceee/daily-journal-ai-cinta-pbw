@@ -1,4 +1,10 @@
 <?php
+    session_start();
+
+    //check jika belum login, jangan tampilkan data
+    if (!isset($_SESSION['username'])) {
+        exit;
+    }
     include "koneksi.php";
 
     $keyword = $_POST['keyword'];
