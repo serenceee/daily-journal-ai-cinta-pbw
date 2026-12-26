@@ -78,6 +78,16 @@ CREATE TABLE `gallery` (
   `username` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `gallery`
+--
+
+INSERT INTO `gallery` (`id`, `judul`, `gambar`, `tanggal`, `username`) VALUES
+(1, 'Dewangga', 'galeri4.jpg', '2026-12-26 18:30:00', 'admin'),
+(2, 'Saskia dan Caroline', 'galeri3.jpg', '2026-12-26 18:31:00', 'admin'),
+(3, 'Dhinie', 'galeri2.jpg', '2026-12-26 18:32:00', 'admin'),
+(4, 'Kelompok Cinta PBW', 'galeri1.jpg', '2026-12-26 18:33:00', 'admin');
+
 -- --------------------------------------------------------
 
 --
